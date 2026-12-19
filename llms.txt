@@ -1,0 +1,42 @@
+# Swisdom
+
+> The Swiss academic philosophy calendar: conferences, workshops, research colloquia, talks and
+> summer schools in Switzerland and nearby (no cafés philo or public lectures). Updated every morning.
+
+Updated: 2026-12-19 09:34 (Europe/Zurich)
+
+- Machine-readable data: https://swisdom-ch.github.io/events.json
+- Calendar feed (iCal): https://swisdom-ch.github.io/swisdom.ics
+
+## Upcoming events
+
+- 2027-01-28 | Talk | Playing with Fear: Video Games, Fittingness, and Virtue in Horror | Shelby Moser | Neuchâtel | Université de Neuchâtel, ludic studies colloquium | https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+- 2027-02-04 to 2027-02-05 | Workshop | Philosophical Perspectives on Parenthood and Gender | Basel | Department of Philosophy, University of Basel | https://philevents.org/event/show/152941
+- 2027-02-04 to 2027-02-05 | Conference | SCAO 2027: Second Swiss Colloquium on Applied Ontology | Neuchâtel | Université de Neuchâtel, SCOR | https://www.philosophie.ch/2027-02-04-unine
+- 2027-02-07 to 2027-02-12 | School | Spring School der Regio Basiliensis 2027: Brücken in eine nachhaltige Zukunft | Organisers: Maarten Hoenen, Frank Grimberg | Studienhaus Wiesneck (Black Forest) | Philosophisches Seminar, Universität Basel | https://philosophie.philhist.unibas.ch/de/aktuelles/veranstaltungen/details/spring-school-der-regio-basiliensis-2027/
+- 2027-02-15 to 2027-02-18 | School | Lucerne Master Class in PPE: Capitalism, Freedom, and Inequality | Lea Ypi | Lucerne | Universität Luzern | https://www.unilu.ch/en/news/lucerne-master-class-2027-mit-lea-ypi-10548/
+- 2027-02-18 to 2027-02-20 | from 13:00 | Conference | Relational Normativity: Epistemic and Practical | Rima Basu, Monika Betzler, Cameron Boult, Stephen Darwall, Sanford Goldberg, Antti Kauppinen, Fabienne Peter, Sebastian Schmidt, Jonas Vandieken, R. Jay Wallace | Zurich, Rämistrasse 71 | Philosophisches Seminar, Universität Zürich | https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=67196
+- 2027-02-24 | 16:15 | Talk | Interuniversitäres Kolloquium | Federica Malfatti (Innsbruck) | Zurich | Philosophisches Seminar, Universität Zürich | https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69680
+- 2027-02-25 | Talk | Making and Breaking: Play as Knowledge Creation | Miguel Sicart | Neuchâtel | Université de Neuchâtel, ludic studies colloquium | https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+- 2027-03-01 | Talk | Eidos Talk (title TBA) | Robert Williams | Geneva | eidos, Université de Genève | https://www.philosophie.ch/eidos-talks-26-27
+- 2027-03-01 | 10:15 | Talk | Philosophieren lernen (meist) ohne KI-Werkzeuge: Argumente und praktische Strategien | Anne Burkard | Zurich, Ethikzentrum | Universität Zürich | https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69387
+- 2027-03-15 | Talk | Eidos Talk (title TBA) | Anandi Hattiangadi | Geneva | eidos, Université de Genève | https://www.philosophie.ch/eidos-talks-26-27
+- 2027-03-17 | 09:30 | Workshop | Brentano in Zürich | Organiser: Guillaume Fréchette (Geneva) | Zurich | Philosophisches Seminar, Universität Zürich | https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=68247
+- 2027-03-17 | 16:15 | Talk | The first step in metaethics | Stefan Fischer | Zurich, Rämistrasse 71 | Seminarkolloquium, Universität Zürich | https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69485
+- 2027-03-25 | Talk | Ordering from South America: Graciela Scheines' Contributions to the Study of Play, Games, and Toys | Cesar Torres, Javi López Frías, Ramiro González Gainza | Neuchâtel | Université de Neuchâtel, ludic studies colloquium | https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+- 2027-04-05 | Talk | Eidos Talk (title TBA) | Stephan Leuenberger | Geneva | eidos, Université de Genève | https://www.philosophie.ch/eidos-talks-26-27
+- 2027-04-12 to 2027-04-13 | Workshop | Ettore Casari Workshop on Logic and Philosophy of Mathematics | Call for papers until 5 February 2027 | Pavia, Almo Collegio Borromeo | Almo Collegio Borromeo
+- 2027-04-14 | 16:15 | Talk | The Things You Can't Do with Ignorance Attribution | Dario Mortini | Zurich, Rämistrasse 71 | Seminarkolloquium, Universität Zürich | https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69486
+- 2027-04-22 | Talk | Where Is the Game? Mapping the Ontological Layers of Play | Emily Ryall | Neuchâtel | Université de Neuchâtel, ludic studies colloquium | https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+- 2027-05-03 | Talk | Eidos Talk (title TBA) | Alison Fernandes | Geneva | eidos, Université de Genève | https://www.philosophie.ch/eidos-talks-26-27
+- 2027-05-12 | Talk | Bolzano's Theory of Causal Explanation | Stefan Roski | Zurich | Universität Zürich | https://www.philosophie.ch/2026-uzh
+- 2027-05-13 to 2027-05-14 | Workshop | Metaphilosophy in the Interwar Years | Geneva | Inbegriff, Université de Genève | https://www.philosophie.ch/2027-05-13-inbegriff
+- 2027-05-20 to 2027-05-21 | Conference | Die Schweiz in Europa | With Roger de Weck and Christine Abbt | St. Gallen, Square | Philosophy, Universität St. Gallen, with the Jean Monnet Foundation | https://www.unisg.ch/en/university/schools/school-of-humanities-and-social-sciences/subject-areas/philosophy/news-and-events/schweiz-in-europa/
+- 2027-05-20 to 2027-05-22 | Conference | Foundations of Thermodynamics between the Classical and the Quantum Regime | Call for papers until 15 February 2027 | Lugano | Institute of Philosophy, Università della Svizzera italiana
+- 2027-05-27 to 2027-05-28 | Workshop | The Reach of Benevolent Emotions | Geneva | thumos, Université de Genève | https://www.philosophie.ch/2027-05-27-thumos
+- 2027-06-11 to 2027-06-12 | Workshop | Explaining Our Sense of Acquaintance | Call for papers until 1 March 2027 | Basel | University of Basel
+- 2027-06-14 to 2027-06-18 | School | USI Summer School 2027: Higher Order Logic and Metaphysics | Timothy Williamson, Peter Fritz | Lugano, USI West Campus | Università della Svizzera italiana | https://www.usi.ch/en/feeds/36930
+
+## Visiting researchers
+
+- None announced.

@@ -1,0 +1,12 @@
+name: Suggest an event or a correction
+description: A missing academic philosophy event in Switzerland or nearby, or an error.
+title: "Event: "
+labels: ["event"]
+body:
+  - type: input
+    id: url
+    attributes: {label: Public page of the event (organiser's site)}
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: Details or correction}

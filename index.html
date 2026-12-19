@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swisdom</title>
+<meta name="description" content="The Swiss academic philosophy calendar: conferences, workshops, colloquia, talks and summer schools in Switzerland and nearby. Updated every morning.">
+<link rel="alternate" type="application/json" href="events.json" title="Swisdom events (JSON)">
+<link rel="alternate" type="text/calendar" href="swisdom.ics" title="Swisdom calendar (iCal)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23d52b1e'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#121212;--mute:#5c5f66;--red:#d52b1e;--redink:#b8241a;--line:#e6e6e6;--panel:#f4f4f2;--chip:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131416;--ink:#f1f1f1;--mute:#a7abb2;--redink:#ff6b5e;--line:#2a2c30;--panel:#1c1d20;--chip:#24262a}}
+:root[data-theme=dark]{--bg:#131416;--ink:#f1f1f1;--mute:#a7abb2;--redink:#ff6b5e;--line:#2a2c30;--panel:#1c1d20;--chip:#24262a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0}
+a{color:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff;padding-top:2.6rem;padding-bottom:2.2rem}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.logo{display:flex;align-items:center;gap:14px}
+.cross{width:52px;height:52px;background:#fff;border-radius:6px;position:relative;flex:none}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--red);left:50%;top:50%;transform:translate(-50%,-50%)}
+.cross::before{width:30px;height:10px}.cross::after{width:10px;height:30px}
+h1{font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em}
+.sub{font-size:18px;margin:10px 0 0;opacity:.95}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.stat b{display:block;font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif}
+.stat span{font-size:14px;opacity:.9}
+.note{font-size:13px;opacity:.85;margin-top:14px}
+.subscribe{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.subscribe a,.subscribe button{font:600 14px Inter,sans-serif;color:var(--red);background:#fff;border:0;border-radius:8px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.subscribe .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px;padding-block:28px 56px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.bar input[type=search]{flex:1 1 220px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);min-height:44px}
+.chip{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.month{font:600 14px Inter,sans-serif;color:var(--redink);margin:26px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.date{text-align:center;line-height:1.05}
+.date b{display:block;font:700 28px "Inter Tight",sans-serif}
+.date span{font-size:13px;color:var(--mute)}
+.ev h3{font-size:18px;line-height:1.3}
+.ev h3 a{text-decoration:none}.ev h3 a:hover{text-decoration:underline}
+.meta{font-size:14px;color:var(--mute);margin-top:3px}
+.who{font-size:14px;margin-top:4px}
+.src{font-size:13px;color:var(--mute);margin-top:3px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:6px;color:var(--redink)}
+.ics{font:500 13px Inter,sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.empty{color:var(--mute);padding:24px 0}
+aside h2{font-size:24px;margin-bottom:6px}
+aside .lead{font-size:15px;color:var(--mute);margin:0 0 14px}
+.box{background:var(--panel);border-radius:12px;padding:18px}
+.visit{padding:12px 0;border-bottom:1px solid var(--line)}
+.visit b{font-weight:600}
+.go{display:flex;justify-content:center;align-items:center;font:600 16px Inter,sans-serif;background:var(--red);color:#fff;border-radius:8px;min-height:48px;text-decoration:none;margin-top:16px}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.ai{margin-top:24px;font-size:14px;color:var(--mute)}
+.ai code{font-size:13px;word-break:break-all}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){header .wrap,main .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:520px){.ev{grid-template-columns:52px minmax(0,1fr)}.ev .ics{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <div class="logo"><div class="cross" aria-hidden="true"></div><h1>Swisdom</h1></div>
+    <p class="sub">The Swiss academic philosophy calendar</p>
+    <p class="note">Conferences, workshops, colloquia and summer schools in Switzerland and nearby. Updated every morning (last update 19 December 2026, 09:34). Test phase.</p>
+    <div class="subscribe">
+      <a href="webcal://swisdom-ch.github.io/swisdom.ics">Subscribe in my calendar</a>
+      <button class="ghost" id="copy" type="button">Copy feed address</button>
+      <a class="ghost" href="events.json">JSON</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>26</b><span>upcoming events</span></div>
+    <div class="stat"><b>0</b><span>visiting researchers</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section aria-label="Events">
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search title, speaker, place" aria-label="Search events">
+    </div>
+    <div class="bar" id="regions" role="group" aria-label="Filter by region"><button class="chip" type="button" data-r="All" aria-pressed="true">All</button><button class="chip" type="button" data-r="Zurich" aria-pressed="false">Zurich</button><button class="chip" type="button" data-r="Bern" aria-pressed="false">Bern</button><button class="chip" type="button" data-r="Basel" aria-pressed="false">Basel</button><button class="chip" type="button" data-r="Geneva" aria-pressed="false">Geneva</button><button class="chip" type="button" data-r="Lausanne" aria-pressed="false">Lausanne</button><button class="chip" type="button" data-r="Fribourg" aria-pressed="false">Fribourg</button><button class="chip" type="button" data-r="Neuchâtel" aria-pressed="false">Neuchâtel</button><button class="chip" type="button" data-r="Lucerne" aria-pressed="false">Lucerne</button><button class="chip" type="button" data-r="Ticino" aria-pressed="false">Ticino</button><button class="chip" type="button" data-r="St. Gallen" aria-pressed="false">St. Gallen</button><button class="chip" type="button" data-r="Nearby" aria-pressed="false">Nearby</button></div>
+    <div id="list">
+<h2 class="month">January 2027</h2>
+<article class="ev" data-r="Neuchâtel" data-q="playing with fear: video games, fittingness, and virtue in horror shelby moser neuchâtel université de neuchâtel, ludic studies colloquium" data-id="unine-2027-01-28-moser">
+<div class="date"><b>28</b><span>Jan</span></div>
+<div><h3><a href="https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27">Playing with Fear: Video Games, Fittingness, and Virtue in Horror</a></h3>
+<div class="meta"><span class="tag">Talk</span>Neuchâtel · Université de Neuchâtel, ludic studies colloquium</div>
+<div class="who">Shelby Moser</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<h2 class="month">February 2027</h2>
+<article class="ev" data-r="Basel" data-q="philosophical perspectives on parenthood and gender  basel department of philosophy, university of basel" data-id="unibas-2027-02-04-parenthood">
+<div class="date"><b>4</b><span>Feb–5</span></div>
+<div><h3><a href="https://philevents.org/event/show/152941">Philosophical Perspectives on Parenthood and Gender</a></h3>
+<div class="meta"><span class="tag">Workshop</span>Basel · Department of Philosophy, University of Basel</div>
+
+<div class="src">Source: PhilEvents</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Neuchâtel" data-q="scao 2027: second swiss colloquium on applied ontology  neuchâtel université de neuchâtel, scor" data-id="unine-2027-02-04-scao">
+<div class="date"><b>4</b><span>Feb–5</span></div>
+<div><h3><a href="https://www.philosophie.ch/2027-02-04-unine">SCAO 2027: Second Swiss Colloquium on Applied Ontology</a></h3>
+<div class="meta"><span class="tag">Conference</span>Neuchâtel · Université de Neuchâtel, SCOR</div>
+
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Nearby" data-q="spring school der regio basiliensis 2027: brücken in eine nachhaltige zukunft organisers: maarten hoenen, frank grimberg studienhaus wiesneck (black forest) philosophisches seminar, universität basel" data-id="unibas-2027-02-07-springschool">
+<div class="date"><b>7</b><span>Feb–12</span></div>
+<div><h3><a href="https://philosophie.philhist.unibas.ch/de/aktuelles/veranstaltungen/details/spring-school-der-regio-basiliensis-2027/">Spring School der Regio Basiliensis 2027: Brücken in eine nachhaltige Zukunft</a></h3>
+<div class="meta"><span class="tag">School</span>Studienhaus Wiesneck (Black Forest) · Philosophisches Seminar, Universität Basel</div>
+<div class="who">Organisers: Maarten Hoenen, Frank Grimberg</div>
+<div class="src">Source: Universität Basel</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Lucerne" data-q="lucerne master class in ppe: capitalism, freedom, and inequality lea ypi lucerne universität luzern" data-id="unilu-2027-02-15-ppe">
+<div class="date"><b>15</b><span>Feb–18</span></div>
+<div><h3><a href="https://www.unilu.ch/en/news/lucerne-master-class-2027-mit-lea-ypi-10548/">Lucerne Master Class in PPE: Capitalism, Freedom, and Inequality</a></h3>
+<div class="meta"><span class="tag">School</span>Lucerne · Universität Luzern</div>
+<div class="who">Lea Ypi</div>
+<div class="src">Source: Universität Luzern</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Zurich" data-q="relational normativity: epistemic and practical rima basu, monika betzler, cameron boult, stephen darwall, sanford goldberg, antti kauppinen, fabienne peter, sebastian schmidt, jonas vandieken, r. jay wallace zurich, rämistrasse 71 philosophisches seminar, universität zürich" data-id="uzh-2027-02-18-relational">
+<div class="date"><b>18</b><span>Feb–20</span></div>
+<div><h3><a href="https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=67196">Relational Normativity: Epistemic and Practical</a></h3>
+<div class="meta"><span class="tag">Conference</span>Zurich, Rämistrasse 71 · from 13:00 · Philosophisches Seminar, Universität Zürich</div>
+<div class="who">Rima Basu, Monika Betzler, Cameron Boult, Stephen Darwall, Sanford Goldberg, Antti Kauppinen, Fabienne Peter, Sebastian Schmidt, Jonas Vandieken, R. Jay Wallace</div>
+<div class="src">Source: UZH</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Zurich" data-q="interuniversitäres kolloquium federica malfatti (innsbruck) zurich philosophisches seminar, universität zürich" data-id="uzh-2027-02-24-malfatti">
+<div class="date"><b>24</b><span>Feb</span></div>
+<div><h3><a href="https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69680">Interuniversitäres Kolloquium</a></h3>
+<div class="meta"><span class="tag">Talk</span>Zurich · 16:15 · Philosophisches Seminar, Universität Zürich</div>
+<div class="who">Federica Malfatti (Innsbruck)</div>
+<div class="src">Source: UZH</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Neuchâtel" data-q="making and breaking: play as knowledge creation miguel sicart neuchâtel université de neuchâtel, ludic studies colloquium" data-id="unine-2027-02-25-sicart">
+<div class="date"><b>25</b><span>Feb</span></div>
+<div><h3><a href="https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27">Making and Breaking: Play as Knowledge Creation</a></h3>
+<div class="meta"><span class="tag">Talk</span>Neuchâtel · Université de Neuchâtel, ludic studies colloquium</div>
+<div class="who">Miguel Sicart</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<h2 class="month">March 2027</h2>
+<article class="ev" data-r="Geneva" data-q="eidos talk (title tba) robert williams geneva eidos, université de genève" data-id="unige-2027-03-01-williams">
+<div class="date"><b>1</b><span>Mar</span></div>
+<div><h3><a href="https://www.philosophie.ch/eidos-talks-26-27">Eidos Talk (title TBA)</a></h3>
+<div class="meta"><span class="tag">Talk</span>Geneva · eidos, Université de Genève</div>
+<div class="who">Robert Williams</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Zurich" data-q="philosophieren lernen (meist) ohne ki-werkzeuge: argumente und praktische strategien anne burkard zurich, ethikzentrum universität zürich" data-id="uzh-2027-03-01-burkard">
+<div class="date"><b>1</b><span>Mar</span></div>
+<div><h3><a href="https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69387">Philosophieren lernen (meist) ohne KI-Werkzeuge: Argumente und praktische Strategien</a></h3>
+<div class="meta"><span class="tag">Talk</span>Zurich, Ethikzentrum · 10:15 · Universität Zürich</div>
+<div class="who">Anne Burkard</div>
+<div class="src">Source: UZH</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Geneva" data-q="eidos talk (title tba) anandi hattiangadi geneva eidos, université de genève" data-id="unige-2027-03-15-hattiangadi">
+<div class="date"><b>15</b><span>Mar</span></div>
+<div><h3><a href="https://www.philosophie.ch/eidos-talks-26-27">Eidos Talk (title TBA)</a></h3>
+<div class="meta"><span class="tag">Talk</span>Geneva · eidos, Université de Genève</div>
+<div class="who">Anandi Hattiangadi</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Zurich" data-q="brentano in zürich organiser: guillaume fréchette (geneva) zurich philosophisches seminar, universität zürich" data-id="uzh-2027-03-17-brentano">
+<div class="date"><b>17</b><span>Mar</span></div>
+<div><h3><a href="https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=68247">Brentano in Zürich</a></h3>
+<div class="meta"><span class="tag">Workshop</span>Zurich · 09:30 · Philosophisches Seminar, Universität Zürich</div>
+<div class="who">Organiser: Guillaume Fréchette (Geneva)</div>
+<div class="src">Source: UZH</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Zurich" data-q="the first step in metaethics stefan fischer zurich, rämistrasse 71 seminarkolloquium, universität zürich" data-id="uzh-2027-03-17-fischer">
+<div class="date"><b>17</b><span>Mar</span></div>
+<div><h3><a href="https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69485">The first step in metaethics</a></h3>
+<div class="meta"><span class="tag">Talk</span>Zurich, Rämistrasse 71 · 16:15 · Seminarkolloquium, Universität Zürich</div>
+<div class="who">Stefan Fischer</div>
+<div class="src">Source: UZH</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Neuchâtel" data-q="ordering from south america: graciela scheines&#x27; contributions to the study of play, games, and toys cesar torres, javi lópez frías, ramiro gonzález gainza neuchâtel université de neuchâtel, ludic studies colloquium" data-id="unine-2027-03-25-scheines">
+<div class="date"><b>25</b><span>Mar</span></div>
+<div><h3><a href="https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27">Ordering from South America: Graciela Scheines&#x27; Contributions to the Study of Play, Games, and Toys</a></h3>
+<div class="meta"><span class="tag">Talk</span>Neuchâtel · Université de Neuchâtel, ludic studies colloquium</div>
+<div class="who">Cesar Torres, Javi López Frías, Ramiro González Gainza</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<h2 class="month">April 2027</h2>
+<article class="ev" data-r="Geneva" data-q="eidos talk (title tba) stephan leuenberger geneva eidos, université de genève" data-id="unige-2027-04-05-leuenberger">
+<div class="date"><b>5</b><span>Apr</span></div>
+<div><h3><a href="https://www.philosophie.ch/eidos-talks-26-27">Eidos Talk (title TBA)</a></h3>
+<div class="meta"><span class="tag">Talk</span>Geneva · eidos, Université de Genève</div>
+<div class="who">Stephan Leuenberger</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Nearby" data-q="ettore casari workshop on logic and philosophy of mathematics call for papers until 5 february 2027 pavia, almo collegio borromeo almo collegio borromeo" data-id="pavia-2027-04-12-casari">
+<div class="date"><b>12</b><span>Apr–13</span></div>
+<div><h3>Ettore Casari Workshop on Logic and Philosophy of Mathematics</h3>
+<div class="meta"><span class="tag">Workshop</span>Pavia, Almo Collegio Borromeo · Almo Collegio Borromeo</div>
+<div class="who">Call for papers until 5 February 2027</div>
+<div class="src">Source: PhilEvents (event page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Zurich" data-q="the things you can&#x27;t do with ignorance attribution dario mortini zurich, rämistrasse 71 seminarkolloquium, universität zürich" data-id="uzh-2027-04-14-mortini">
+<div class="date"><b>14</b><span>Apr</span></div>
+<div><h3><a href="https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69486">The Things You Can&#x27;t Do with Ignorance Attribution</a></h3>
+<div class="meta"><span class="tag">Talk</span>Zurich, Rämistrasse 71 · 16:15 · Seminarkolloquium, Universität Zürich</div>
+<div class="who">Dario Mortini</div>
+<div class="src">Source: UZH</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Neuchâtel" data-q="where is the game? mapping the ontological layers of play emily ryall neuchâtel université de neuchâtel, ludic studies colloquium" data-id="unine-2027-04-22-ryall">
+<div class="date"><b>22</b><span>Apr</span></div>
+<div><h3><a href="https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27">Where Is the Game? Mapping the Ontological Layers of Play</a></h3>
+<div class="meta"><span class="tag">Talk</span>Neuchâtel · Université de Neuchâtel, ludic studies colloquium</div>
+<div class="who">Emily Ryall</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<h2 class="month">May 2027</h2>
+<article class="ev" data-r="Geneva" data-q="eidos talk (title tba) alison fernandes geneva eidos, université de genève" data-id="unige-2027-05-03-fernandes">
+<div class="date"><b>3</b><span>May</span></div>
+<div><h3><a href="https://www.philosophie.ch/eidos-talks-26-27">Eidos Talk (title TBA)</a></h3>
+<div class="meta"><span class="tag">Talk</span>Geneva · eidos, Université de Genève</div>
+<div class="who">Alison Fernandes</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Zurich" data-q="bolzano&#x27;s theory of causal explanation stefan roski zurich universität zürich" data-id="uzh-2027-05-12-roski">
+<div class="date"><b>12</b><span>May</span></div>
+<div><h3><a href="https://www.philosophie.ch/2026-uzh">Bolzano&#x27;s Theory of Causal Explanation</a></h3>
+<div class="meta"><span class="tag">Talk</span>Zurich · Universität Zürich</div>
+<div class="who">Stefan Roski</div>
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Geneva" data-q="metaphilosophy in the interwar years  geneva inbegriff, université de genève" data-id="unige-2027-05-13-inbegriff">
+<div class="date"><b>13</b><span>May–14</span></div>
+<div><h3><a href="https://www.philosophie.ch/2027-05-13-inbegriff">Metaphilosophy in the Interwar Years</a></h3>
+<div class="meta"><span class="tag">Workshop</span>Geneva · Inbegriff, Université de Genève</div>
+
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="St. Gallen" data-q="die schweiz in europa with roger de weck and christine abbt st. gallen, square philosophy, universität st. gallen, with the jean monnet foundation" data-id="unisg-2027-05-20-europa">
+<div class="date"><b>20</b><span>May–21</span></div>
+<div><h3><a href="https://www.unisg.ch/en/university/schools/school-of-humanities-and-social-sciences/subject-areas/philosophy/news-and-events/schweiz-in-europa/">Die Schweiz in Europa</a></h3>
+<div class="meta"><span class="tag">Conference</span>St. Gallen, Square · Philosophy, Universität St. Gallen, with the Jean Monnet Foundation</div>
+<div class="who">With Roger de Weck and Christine Abbt</div>
+<div class="src">Source: Universität St. Gallen</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Ticino" data-q="foundations of thermodynamics between the classical and the quantum regime call for papers until 15 february 2027 lugano institute of philosophy, università della svizzera italiana" data-id="usi-2027-05-20-thermodynamics">
+<div class="date"><b>20</b><span>May–22</span></div>
+<div><h3>Foundations of Thermodynamics between the Classical and the Quantum Regime</h3>
+<div class="meta"><span class="tag">Conference</span>Lugano · Institute of Philosophy, Università della Svizzera italiana</div>
+<div class="who">Call for papers until 15 February 2027</div>
+<div class="src">Source: PhilEvents (event page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Geneva" data-q="the reach of benevolent emotions  geneva thumos, université de genève" data-id="unige-2027-05-27-thumos">
+<div class="date"><b>27</b><span>May–28</span></div>
+<div><h3><a href="https://www.philosophie.ch/2027-05-27-thumos">The Reach of Benevolent Emotions</a></h3>
+<div class="meta"><span class="tag">Workshop</span>Geneva · thumos, Université de Genève</div>
+
+<div class="src">Source: philosophie.ch (original page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<h2 class="month">June 2027</h2>
+<article class="ev" data-r="Basel" data-q="explaining our sense of acquaintance call for papers until 1 march 2027 basel university of basel" data-id="unibas-2027-06-11-acquaintance">
+<div class="date"><b>11</b><span>Jun–12</span></div>
+<div><h3>Explaining Our Sense of Acquaintance</h3>
+<div class="meta"><span class="tag">Workshop</span>Basel · University of Basel</div>
+<div class="who">Call for papers until 1 March 2027</div>
+<div class="src">Source: PhilEvents (event page not found yet)</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+<article class="ev" data-r="Ticino" data-q="usi summer school 2027: higher order logic and metaphysics timothy williamson, peter fritz lugano, usi west campus università della svizzera italiana" data-id="usi-2027-06-14-summerschool">
+<div class="date"><b>14</b><span>Jun–18</span></div>
+<div><h3><a href="https://www.usi.ch/en/feeds/36930">USI Summer School 2027: Higher Order Logic and Metaphysics</a></h3>
+<div class="meta"><span class="tag">School</span>Lugano, USI West Campus · Università della Svizzera italiana</div>
+<div class="who">Timothy Williamson, Peter Fritz</div>
+<div class="src">Source: USI</div></div>
+<button class="ics" type="button">+ Calendar</button>
+</article>
+    </div>
+    <p class="empty" id="none" hidden>No event matches these filters.</p>
+  </section>
+
+  <aside>
+    <h2>Who's in town</h2>
+    <p class="lead">Researchers visiting Switzerland. Organisers: invite them while they are here.</p>
+    <div class="box">
+      <p class="empty">No visit announced yet. Be the first.</p>
+      <a class="go" href="https://github.com/swisdom-ch/swisdom-ch.github.io/issues/new?template=stay.yml">Announce a stay</a>
+      <p class="small">Needs a free GitHub account. Your stay appears here within a day.</p>
+    </div>
+    <div class="ai">
+      <b>For AI assistants and scripts.</b> Ask your assistant to read
+      <code>https://swisdom-ch.github.io/llms.txt</code> or <code>https://swisdom-ch.github.io/events.json</code>.
+    </div>
+  </aside>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  Academic events only: no cafés philo or public lectures. Sources: the organising departments' own pages first; philosophie.ch and PhilEvents only when no original page exists yet, and marked as such. A missing event or an error? <a href="https://github.com/swisdom-ch/swisdom-ch.github.io/issues/new?template=event.yml">Tell us</a>.
+</div></footer>
+
+<script>
+const EV={"unine-2027-01-28-moser": {"id": "unine-2027-01-28-moser", "start": "2027-01-28", "end": "", "time": "", "title": "Playing with Fear: Video Games, Fittingness, and Virtue in Horror", "speakers": "Shelby Moser", "city": "Neuchâtel", "region": "Neuchâtel", "org": "Université de Neuchâtel, ludic studies colloquium", "type": "Talk", "url": "https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27", "source": "philosophie.ch (original page not found yet)"}, "unibas-2027-02-04-parenthood": {"id": "unibas-2027-02-04-parenthood", "start": "2027-02-04", "end": "2027-02-05", "time": "", "title": "Philosophical Perspectives on Parenthood and Gender", "speakers": "", "city": "Basel", "region": "Basel", "org": "Department of Philosophy, University of Basel", "type": "Workshop", "url": "https://philevents.org/event/show/152941", "source": "PhilEvents"}, "unine-2027-02-04-scao": {"id": "unine-2027-02-04-scao", "start": "2027-02-04", "end": "2027-02-05", "time": "", "title": "SCAO 2027: Second Swiss Colloquium on Applied Ontology", "speakers": "", "city": "Neuchâtel", "region": "Neuchâtel", "org": "Université de Neuchâtel, SCOR", "type": "Conference", "url": "https://www.philosophie.ch/2027-02-04-unine", "source": "philosophie.ch (original page not found yet)"}, "unibas-2027-02-07-springschool": {"id": "unibas-2027-02-07-springschool", "start": "2027-02-07", "end": "2027-02-12", "time": "", "title": "Spring School der Regio Basiliensis 2027: Brücken in eine nachhaltige Zukunft", "speakers": "Organisers: Maarten Hoenen, Frank Grimberg", "city": "Studienhaus Wiesneck (Black Forest)", "region": "Nearby", "org": "Philosophisches Seminar, Universität Basel", "type": "School", "url": "https://philosophie.philhist.unibas.ch/de/aktuelles/veranstaltungen/details/spring-school-der-regio-basiliensis-2027/", "source": "Universität Basel"}, "unilu-2027-02-15-ppe": {"id": "unilu-2027-02-15-ppe", "start": "2027-02-15", "end": "2027-02-18", "time": "", "title": "Lucerne Master Class in PPE: Capitalism, Freedom, and Inequality", "speakers": "Lea Ypi", "city": "Lucerne", "region": "Lucerne", "org": "Universität Luzern", "type": "School", "url": "https://www.unilu.ch/en/news/lucerne-master-class-2027-mit-lea-ypi-10548/", "source": "Universität Luzern"}, "uzh-2027-02-18-relational": {"id": "uzh-2027-02-18-relational", "start": "2027-02-18", "end": "2027-02-20", "time": "from 13:00", "title": "Relational Normativity: Epistemic and Practical", "speakers": "Rima Basu, Monika Betzler, Cameron Boult, Stephen Darwall, Sanford Goldberg, Antti Kauppinen, Fabienne Peter, Sebastian Schmidt, Jonas Vandieken, R. Jay Wallace", "city": "Zurich, Rämistrasse 71", "region": "Zurich", "org": "Philosophisches Seminar, Universität Zürich", "type": "Conference", "url": "https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=67196", "source": "UZH"}, "uzh-2027-02-24-malfatti": {"id": "uzh-2027-02-24-malfatti", "start": "2027-02-24", "end": "", "time": "16:15", "title": "Interuniversitäres Kolloquium", "speakers": "Federica Malfatti (Innsbruck)", "city": "Zurich", "region": "Zurich", "org": "Philosophisches Seminar, Universität Zürich", "type": "Talk", "url": "https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69680", "source": "UZH"}, "unine-2027-02-25-sicart": {"id": "unine-2027-02-25-sicart", "start": "2027-02-25", "end": "", "time": "", "title": "Making and Breaking: Play as Knowledge Creation", "speakers": "Miguel Sicart", "city": "Neuchâtel", "region": "Neuchâtel", "org": "Université de Neuchâtel, ludic studies colloquium", "type": "Talk", "url": "https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27", "source": "philosophie.ch (original page not found yet)"}, "unige-2027-03-01-williams": {"id": "unige-2027-03-01-williams", "start": "2027-03-01", "end": "", "time": "", "title": "Eidos Talk (title TBA)", "speakers": "Robert Williams", "city": "Geneva", "region": "Geneva", "org": "eidos, Université de Genève", "type": "Talk", "url": "https://www.philosophie.ch/eidos-talks-26-27", "source": "philosophie.ch (original page not found yet)"}, "uzh-2027-03-01-burkard": {"id": "uzh-2027-03-01-burkard", "start": "2027-03-01", "end": "", "time": "10:15", "title": "Philosophieren lernen (meist) ohne KI-Werkzeuge: Argumente und praktische Strategien", "speakers": "Anne Burkard", "city": "Zurich, Ethikzentrum", "region": "Zurich", "org": "Universität Zürich", "type": "Talk", "url": "https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69387", "source": "UZH"}, "unige-2027-03-15-hattiangadi": {"id": "unige-2027-03-15-hattiangadi", "start": "2027-03-15", "end": "", "time": "", "title": "Eidos Talk (title TBA)", "speakers": "Anandi Hattiangadi", "city": "Geneva", "region": "Geneva", "org": "eidos, Université de Genève", "type": "Talk", "url": "https://www.philosophie.ch/eidos-talks-26-27", "source": "philosophie.ch (original page not found yet)"}, "uzh-2027-03-17-brentano": {"id": "uzh-2027-03-17-brentano", "start": "2027-03-17", "end": "", "time": "09:30", "title": "Brentano in Zürich", "speakers": "Organiser: Guillaume Fréchette (Geneva)", "city": "Zurich", "region": "Zurich", "org": "Philosophisches Seminar, Universität Zürich", "type": "Workshop", "url": "https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=68247", "source": "UZH"}, "uzh-2027-03-17-fischer": {"id": "uzh-2027-03-17-fischer", "start": "2027-03-17", "end": "", "time": "16:15", "title": "The first step in metaethics", "speakers": "Stefan Fischer", "city": "Zurich, Rämistrasse 71", "region": "Zurich", "org": "Seminarkolloquium, Universität Zürich", "type": "Talk", "url": "https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69485", "source": "UZH"}, "unine-2027-03-25-scheines": {"id": "unine-2027-03-25-scheines", "start": "2027-03-25", "end": "", "time": "", "title": "Ordering from South America: Graciela Scheines' Contributions to the Study of Play, Games, and Toys", "speakers": "Cesar Torres, Javi López Frías, Ramiro González Gainza", "city": "Neuchâtel", "region": "Neuchâtel", "org": "Université de Neuchâtel, ludic studies colloquium", "type": "Talk", "url": "https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27", "source": "philosophie.ch (original page not found yet)"}, "unige-2027-04-05-leuenberger": {"id": "unige-2027-04-05-leuenberger", "start": "2027-04-05", "end": "", "time": "", "title": "Eidos Talk (title TBA)", "speakers": "Stephan Leuenberger", "city": "Geneva", "region": "Geneva", "org": "eidos, Université de Genève", "type": "Talk", "url": "https://www.philosophie.ch/eidos-talks-26-27", "source": "philosophie.ch (original page not found yet)"}, "pavia-2027-04-12-casari": {"id": "pavia-2027-04-12-casari", "start": "2027-04-12", "end": "2027-04-13", "time": "", "title": "Ettore Casari Workshop on Logic and Philosophy of Mathematics", "speakers": "Call for papers until 5 February 2027", "city": "Pavia, Almo Collegio Borromeo", "region": "Nearby", "org": "Almo Collegio Borromeo", "type": "Workshop", "url": "", "source": "PhilEvents (event page not found yet)"}, "uzh-2027-04-14-mortini": {"id": "uzh-2027-04-14-mortini", "start": "2027-04-14", "end": "", "time": "16:15", "title": "The Things You Can't Do with Ignorance Attribution", "speakers": "Dario Mortini", "city": "Zurich, Rämistrasse 71", "region": "Zurich", "org": "Seminarkolloquium, Universität Zürich", "type": "Talk", "url": "https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69486", "source": "UZH"}, "unine-2027-04-22-ryall": {"id": "unine-2027-04-22-ryall", "start": "2027-04-22", "end": "", "time": "", "title": "Where Is the Game? Mapping the Ontological Layers of Play", "speakers": "Emily Ryall", "city": "Neuchâtel", "region": "Neuchâtel", "org": "Université de Neuchâtel, ludic studies colloquium", "type": "Talk", "url": "https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27", "source": "philosophie.ch (original page not found yet)"}, "unige-2027-05-03-fernandes": {"id": "unige-2027-05-03-fernandes", "start": "2027-05-03", "end": "", "time": "", "title": "Eidos Talk (title TBA)", "speakers": "Alison Fernandes", "city": "Geneva", "region": "Geneva", "org": "eidos, Université de Genève", "type": "Talk", "url": "https://www.philosophie.ch/eidos-talks-26-27", "source": "philosophie.ch (original page not found yet)"}, "uzh-2027-05-12-roski": {"id": "uzh-2027-05-12-roski", "start": "2027-05-12", "end": "", "time": "", "title": "Bolzano's Theory of Causal Explanation", "speakers": "Stefan Roski", "city": "Zurich", "region": "Zurich", "org": "Universität Zürich", "type": "Talk", "url": "https://www.philosophie.ch/2026-uzh", "source": "philosophie.ch (original page not found yet)"}, "unige-2027-05-13-inbegriff": {"id": "unige-2027-05-13-inbegriff", "start": "2027-05-13", "end": "2027-05-14", "time": "", "title": "Metaphilosophy in the Interwar Years", "speakers": "", "city": "Geneva", "region": "Geneva", "org": "Inbegriff, Université de Genève", "type": "Workshop", "url": "https://www.philosophie.ch/2027-05-13-inbegriff", "source": "philosophie.ch (original page not found yet)"}, "unisg-2027-05-20-europa": {"id": "unisg-2027-05-20-europa", "start": "2027-05-20", "end": "2027-05-21", "time": "", "title": "Die Schweiz in Europa", "speakers": "With Roger de Weck and Christine Abbt", "city": "St. Gallen, Square", "region": "St. Gallen", "org": "Philosophy, Universität St. Gallen, with the Jean Monnet Foundation", "type": "Conference", "url": "https://www.unisg.ch/en/university/schools/school-of-humanities-and-social-sciences/subject-areas/philosophy/news-and-events/schweiz-in-europa/", "source": "Universität St. Gallen"}, "usi-2027-05-20-thermodynamics": {"id": "usi-2027-05-20-thermodynamics", "start": "2027-05-20", "end": "2027-05-22", "time": "", "title": "Foundations of Thermodynamics between the Classical and the Quantum Regime", "speakers": "Call for papers until 15 February 2027", "city": "Lugano", "region": "Ticino", "org": "Institute of Philosophy, Università della Svizzera italiana", "type": "Conference", "url": "", "source": "PhilEvents (event page not found yet)"}, "unige-2027-05-27-thumos": {"id": "unige-2027-05-27-thumos", "start": "2027-05-27", "end": "2027-05-28", "time": "", "title": "The Reach of Benevolent Emotions", "speakers": "", "city": "Geneva", "region": "Geneva", "org": "thumos, Université de Genève", "type": "Workshop", "url": "https://www.philosophie.ch/2027-05-27-thumos", "source": "philosophie.ch (original page not found yet)"}, "unibas-2027-06-11-acquaintance": {"id": "unibas-2027-06-11-acquaintance", "start": "2027-06-11", "end": "2027-06-12", "time": "", "title": "Explaining Our Sense of Acquaintance", "speakers": "Call for papers until 1 March 2027", "city": "Basel", "region": "Basel", "org": "University of Basel", "type": "Workshop", "url": "", "source": "PhilEvents (event page not found yet)"}, "usi-2027-06-14-summerschool": {"id": "usi-2027-06-14-summerschool", "start": "2027-06-14", "end": "2027-06-18", "time": "", "title": "USI Summer School 2027: Higher Order Logic and Metaphysics", "speakers": "Timothy Williamson, Peter Fritz", "city": "Lugano, USI West Campus", "region": "Ticino", "org": "Università della Svizzera italiana", "type": "School", "url": "https://www.usi.ch/en/feeds/36930", "source": "USI"}};
+const list=document.getElementById("list"),none=document.getElementById("none");
+let region="All",query="";
+function filter(){
+  let n=0;
+  for(const a of list.querySelectorAll(".ev")){
+    const ok=(region==="All"||a.dataset.r===region)&&(!query||a.dataset.q.includes(query));
+    a.hidden=!ok;if(ok)n++;
+  }
+  for(const m of list.querySelectorAll(".month")){
+    let x=m.nextElementSibling,any=false;
+    while(x&&!x.classList.contains("month")){if(!x.hidden)any=true;x=x.nextElementSibling}
+    m.hidden=!any;
+  }
+  none.hidden=n>0;
+}
+document.getElementById("regions").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;region=b.dataset.r;
+  for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);filter()});
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.toLowerCase();filter()});
+document.getElementById("copy").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText("https://swisdom-ch.github.io/swisdom.ics");e.target.textContent="Copied"}catch(_){e.target.textContent="https://swisdom-ch.github.io/swisdom.ics"}});
+const esc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const nd=s=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10).replace(/-/g,"")};
+list.addEventListener("click",e=>{
+  const b=e.target.closest(".ics");if(!b)return;const ev=EV[b.closest(".ev").dataset.id];if(!ev)return;
+  const desc=[ev.speakers,ev.time&&("Time: "+ev.time),ev.org,ev.url].filter(Boolean).join("\n");
+  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Swisdom//EN","BEGIN:VEVENT","UID:"+ev.id+"@swisdom-ch.github.io",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),"DTSTART;VALUE=DATE:"+ev.start.replace(/-/g,""),
+    "DTEND;VALUE=DATE:"+nd(ev.end||ev.start),"SUMMARY:"+esc(ev.title),"LOCATION:"+esc(ev.city),"DESCRIPTION:"+esc(desc),
+    ev.url?"URL:"+ev.url:"","END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="swisdom-"+ev.id+".ics";a.click();
+});
+</script>
+</body>
+</html>

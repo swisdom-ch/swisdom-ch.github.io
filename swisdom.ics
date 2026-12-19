@@ -1,0 +1,323 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Swisdom//Swiss academic philosophy calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Swisdom
+X-WR-TIMEZONE:Europe/Zurich
+X-WR-CALDESC:Academic philosophy events in Switzerland and nearby
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:unine-2027-01-28-moser@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Playing with Fear: Video Games\, Fittingness\, and Virtue in Horror
+LOCATION:Neuchâtel
+DESCRIPTION:Shelby Moser\nUniversité de Neuchâtel\, ludic studies colloqu
+ ium\nhttps://www.philosophie.ch/colloque-unine-ludic-studies-2026-27\nSour
+ ce: philosophie.ch (original page not found yet)
+URL:https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+END:VEVENT
+BEGIN:VEVENT
+UID:unibas-2027-02-04-parenthood@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270206
+SUMMARY:Philosophical Perspectives on Parenthood and Gender
+LOCATION:Basel
+DESCRIPTION:Department of Philosophy\, University of Basel\nhttps://phileve
+ nts.org/event/show/152941\nSource: PhilEvents
+URL:https://philevents.org/event/show/152941
+END:VEVENT
+BEGIN:VEVENT
+UID:unine-2027-02-04-scao@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270206
+SUMMARY:SCAO 2027: Second Swiss Colloquium on Applied Ontology
+LOCATION:Neuchâtel
+DESCRIPTION:Université de Neuchâtel\, SCOR\nhttps://www.philosophie.ch/20
+ 27-02-04-unine\nSource: philosophie.ch (original page not found yet)
+URL:https://www.philosophie.ch/2027-02-04-unine
+END:VEVENT
+BEGIN:VEVENT
+UID:unibas-2027-02-07-springschool@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270213
+SUMMARY:Spring School der Regio Basiliensis 2027: Brücken in eine nachhalt
+ ige Zukunft
+LOCATION:Studienhaus Wiesneck (Black Forest)
+DESCRIPTION:Organisers: Maarten Hoenen\, Frank Grimberg\nPhilosophisches Se
+ minar\, Universität Basel\nhttps://philosophie.philhist.unibas.ch/de/aktu
+ elles/veranstaltungen/details/spring-school-der-regio-basiliensis-2027/\nS
+ ource: Universität Basel
+URL:https://philosophie.philhist.unibas.ch/de/aktuelles/veranstaltungen/det
+ ails/spring-school-der-regio-basiliensis-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:unilu-2027-02-15-ppe@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270219
+SUMMARY:Lucerne Master Class in PPE: Capitalism\, Freedom\, and Inequality
+LOCATION:Lucerne
+DESCRIPTION:Lea Ypi\nUniversität Luzern\nhttps://www.unilu.ch/en/news/luce
+ rne-master-class-2027-mit-lea-ypi-10548/\nSource: Universität Luzern
+URL:https://www.unilu.ch/en/news/lucerne-master-class-2027-mit-lea-ypi-1054
+ 8/
+END:VEVENT
+BEGIN:VEVENT
+UID:uzh-2027-02-18-relational@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270221
+SUMMARY:Relational Normativity: Epistemic and Practical
+LOCATION:Zurich\, Rämistrasse 71
+DESCRIPTION:Rima Basu\, Monika Betzler\, Cameron Boult\, Stephen Darwall\, 
+ Sanford Goldberg\, Antti Kauppinen\, Fabienne Peter\, Sebastian Schmidt\, 
+ Jonas Vandieken\, R. Jay Wallace\nTime: from 13:00\nPhilosophisches Semina
+ r\, Universität Zürich\nhttps://www.philosophie.uzh.ch/de/seminar/news/a
+ genda.html?event=67196\nSource: UZH
+URL:https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=67196
+END:VEVENT
+BEGIN:VEVENT
+UID:uzh-2027-02-24-malfatti@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Interuniversitäres Kolloquium
+LOCATION:Zurich
+DESCRIPTION:Federica Malfatti (Innsbruck)\nTime: 16:15\nPhilosophisches Sem
+ inar\, Universität Zürich\nhttps://www.philosophie.uzh.ch/de/seminar/new
+ s/agenda.html?event=69680\nSource: UZH
+URL:https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69680
+END:VEVENT
+BEGIN:VEVENT
+UID:unine-2027-02-25-sicart@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Making and Breaking: Play as Knowledge Creation
+LOCATION:Neuchâtel
+DESCRIPTION:Miguel Sicart\nUniversité de Neuchâtel\, ludic studies colloq
+ uium\nhttps://www.philosophie.ch/colloque-unine-ludic-studies-2026-27\nSou
+ rce: philosophie.ch (original page not found yet)
+URL:https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+END:VEVENT
+BEGIN:VEVENT
+UID:unige-2027-03-01-williams@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Eidos Talk (title TBA)
+LOCATION:Geneva
+DESCRIPTION:Robert Williams\neidos\, Université de Genève\nhttps://www.ph
+ ilosophie.ch/eidos-talks-26-27\nSource: philosophie.ch (original page not 
+ found yet)
+URL:https://www.philosophie.ch/eidos-talks-26-27
+END:VEVENT
+BEGIN:VEVENT
+UID:uzh-2027-03-01-burkard@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Philosophieren lernen (meist) ohne KI-Werkzeuge: Argumente und prak
+ tische Strategien
+LOCATION:Zurich\, Ethikzentrum
+DESCRIPTION:Anne Burkard\nTime: 10:15\nUniversität Zürich\nhttps://www.ph
+ ilosophie.uzh.ch/de/seminar/news/agenda.html?event=69387\nSource: UZH
+URL:https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69387
+END:VEVENT
+BEGIN:VEVENT
+UID:unige-2027-03-15-hattiangadi@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Eidos Talk (title TBA)
+LOCATION:Geneva
+DESCRIPTION:Anandi Hattiangadi\neidos\, Université de Genève\nhttps://www
+ .philosophie.ch/eidos-talks-26-27\nSource: philosophie.ch (original page n
+ ot found yet)
+URL:https://www.philosophie.ch/eidos-talks-26-27
+END:VEVENT
+BEGIN:VEVENT
+UID:uzh-2027-03-17-brentano@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Brentano in Zürich
+LOCATION:Zurich
+DESCRIPTION:Organiser: Guillaume Fréchette (Geneva)\nTime: 09:30\nPhilosop
+ hisches Seminar\, Universität Zürich\nhttps://www.philosophie.uzh.ch/de/
+ seminar/news/agenda.html?event=68247\nSource: UZH
+URL:https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=68247
+END:VEVENT
+BEGIN:VEVENT
+UID:uzh-2027-03-17-fischer@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:The first step in metaethics
+LOCATION:Zurich\, Rämistrasse 71
+DESCRIPTION:Stefan Fischer\nTime: 16:15\nSeminarkolloquium\, Universität Z
+ ürich\nhttps://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=6
+ 9485\nSource: UZH
+URL:https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69485
+END:VEVENT
+BEGIN:VEVENT
+UID:unine-2027-03-25-scheines@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Ordering from South America: Graciela Scheines' Contributions to th
+ e Study of Play\, Games\, and Toys
+LOCATION:Neuchâtel
+DESCRIPTION:Cesar Torres\, Javi López Frías\, Ramiro González Gainza\nUn
+ iversité de Neuchâtel\, ludic studies colloquium\nhttps://www.philosophi
+ e.ch/colloque-unine-ludic-studies-2026-27\nSource: philosophie.ch (origina
+ l page not found yet)
+URL:https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+END:VEVENT
+BEGIN:VEVENT
+UID:unige-2027-04-05-leuenberger@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:Eidos Talk (title TBA)
+LOCATION:Geneva
+DESCRIPTION:Stephan Leuenberger\neidos\, Université de Genève\nhttps://ww
+ w.philosophie.ch/eidos-talks-26-27\nSource: philosophie.ch (original page 
+ not found yet)
+URL:https://www.philosophie.ch/eidos-talks-26-27
+END:VEVENT
+BEGIN:VEVENT
+UID:pavia-2027-04-12-casari@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270414
+SUMMARY:Ettore Casari Workshop on Logic and Philosophy of Mathematics
+LOCATION:Pavia\, Almo Collegio Borromeo
+DESCRIPTION:Call for papers until 5 February 2027\nAlmo Collegio Borromeo\n
+ Source: PhilEvents (event page not found yet)
+END:VEVENT
+BEGIN:VEVENT
+UID:uzh-2027-04-14-mortini@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:The Things You Can't Do with Ignorance Attribution
+LOCATION:Zurich\, Rämistrasse 71
+DESCRIPTION:Dario Mortini\nTime: 16:15\nSeminarkolloquium\, Universität Z
+ ürich\nhttps://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=6
+ 9486\nSource: UZH
+URL:https://www.philosophie.uzh.ch/de/seminar/news/agenda.html?event=69486
+END:VEVENT
+BEGIN:VEVENT
+UID:unine-2027-04-22-ryall@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Where Is the Game? Mapping the Ontological Layers of Play
+LOCATION:Neuchâtel
+DESCRIPTION:Emily Ryall\nUniversité de Neuchâtel\, ludic studies colloqui
+ um\nhttps://www.philosophie.ch/colloque-unine-ludic-studies-2026-27\nSourc
+ e: philosophie.ch (original page not found yet)
+URL:https://www.philosophie.ch/colloque-unine-ludic-studies-2026-27
+END:VEVENT
+BEGIN:VEVENT
+UID:unige-2027-05-03-fernandes@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Eidos Talk (title TBA)
+LOCATION:Geneva
+DESCRIPTION:Alison Fernandes\neidos\, Université de Genève\nhttps://www.p
+ hilosophie.ch/eidos-talks-26-27\nSource: philosophie.ch (original page not
+  found yet)
+URL:https://www.philosophie.ch/eidos-talks-26-27
+END:VEVENT
+BEGIN:VEVENT
+UID:uzh-2027-05-12-roski@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:Bolzano's Theory of Causal Explanation
+LOCATION:Zurich
+DESCRIPTION:Stefan Roski\nUniversität Zürich\nhttps://www.philosophie.ch/
+ 2026-uzh\nSource: philosophie.ch (original page not found yet)
+URL:https://www.philosophie.ch/2026-uzh
+END:VEVENT
+BEGIN:VEVENT
+UID:unige-2027-05-13-inbegriff@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270515
+SUMMARY:Metaphilosophy in the Interwar Years
+LOCATION:Geneva
+DESCRIPTION:Inbegriff\, Université de Genève\nhttps://www.philosophie.ch/
+ 2027-05-13-inbegriff\nSource: philosophie.ch (original page not found yet)
+URL:https://www.philosophie.ch/2027-05-13-inbegriff
+END:VEVENT
+BEGIN:VEVENT
+UID:unisg-2027-05-20-europa@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270522
+SUMMARY:Die Schweiz in Europa
+LOCATION:St. Gallen\, Square
+DESCRIPTION:With Roger de Weck and Christine Abbt\nPhilosophy\, Universitä
+ t St. Gallen\, with the Jean Monnet Foundation\nhttps://www.unisg.ch/en/un
+ iversity/schools/school-of-humanities-and-social-sciences/subject-areas/ph
+ ilosophy/news-and-events/schweiz-in-europa/\nSource: Universität St. Gall
+ en
+URL:https://www.unisg.ch/en/university/schools/school-of-humanities-and-soc
+ ial-sciences/subject-areas/philosophy/news-and-events/schweiz-in-europa/
+END:VEVENT
+BEGIN:VEVENT
+UID:usi-2027-05-20-thermodynamics@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270523
+SUMMARY:Foundations of Thermodynamics between the Classical and the Quantum
+  Regime
+LOCATION:Lugano
+DESCRIPTION:Call for papers until 15 February 2027\nInstitute of Philosophy
+ \, Università della Svizzera italiana\nSource: PhilEvents (event page not
+  found yet)
+END:VEVENT
+BEGIN:VEVENT
+UID:unige-2027-05-27-thumos@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270529
+SUMMARY:The Reach of Benevolent Emotions
+LOCATION:Geneva
+DESCRIPTION:thumos\, Université de Genève\nhttps://www.philosophie.ch/202
+ 7-05-27-thumos\nSource: philosophie.ch (original page not found yet)
+URL:https://www.philosophie.ch/2027-05-27-thumos
+END:VEVENT
+BEGIN:VEVENT
+UID:unibas-2027-06-11-acquaintance@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270613
+SUMMARY:Explaining Our Sense of Acquaintance
+LOCATION:Basel
+DESCRIPTION:Call for papers until 1 March 2027\nUniversity of Basel\nSource
+ : PhilEvents (event page not found yet)
+END:VEVENT
+BEGIN:VEVENT
+UID:usi-2027-06-14-summerschool@swisdom-ch.github.io
+DTSTAMP:20261219T083441Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270619
+SUMMARY:USI Summer School 2027: Higher Order Logic and Metaphysics
+LOCATION:Lugano\, USI West Campus
+DESCRIPTION:Timothy Williamson\, Peter Fritz\nUniversità della Svizzera it
+ aliana\nhttps://www.usi.ch/en/feeds/36930\nSource: USI
+URL:https://www.usi.ch/en/feeds/36930
+END:VEVENT
+END:VCALENDAR

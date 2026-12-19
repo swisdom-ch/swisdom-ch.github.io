@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swisdom</title>
+<meta name="description" content="The Swiss academic philosophy calendar: conferences, workshops, colloquia, talks and summer schools in Switzerland and nearby. Updated every morning.">
+<link rel="alternate" type="application/json" href="events.json" title="Swisdom events (JSON)">
+<link rel="alternate" type="text/calendar" href="swisdom.ics" title="Swisdom calendar (iCal)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23d52b1e'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#121212;--mute:#5c5f66;--red:#d52b1e;--redink:#b8241a;--line:#e6e6e6;--panel:#f4f4f2;--chip:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131416;--ink:#f1f1f1;--mute:#a7abb2;--redink:#ff6b5e;--line:#2a2c30;--panel:#1c1d20;--chip:#24262a}}
+:root[data-theme=dark]{--bg:#131416;--ink:#f1f1f1;--mute:#a7abb2;--redink:#ff6b5e;--line:#2a2c30;--panel:#1c1d20;--chip:#24262a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0}
+a{color:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff;padding-top:2.6rem;padding-bottom:2.2rem}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.logo{display:flex;align-items:center;gap:14px}
+.cross{width:52px;height:52px;background:#fff;border-radius:6px;position:relative;flex:none}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--red);left:50%;top:50%;transform:translate(-50%,-50%)}
+.cross::before{width:30px;height:10px}.cross::after{width:10px;height:30px}
+h1{font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em}
+.sub{font-size:18px;margin:10px 0 0;opacity:.95}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.stat b{display:block;font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif}
+.stat span{font-size:14px;opacity:.9}
+.note{font-size:13px;opacity:.85;margin-top:14px}
+.subscribe{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.subscribe a,.subscribe button{font:600 14px Inter,sans-serif;color:var(--red);background:#fff;border:0;border-radius:8px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.subscribe .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px;padding-block:28px 56px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.bar input[type=search]{flex:1 1 220px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);min-height:44px}
+.chip{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.month{font:600 14px Inter,sans-serif;color:var(--redink);margin:26px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.date{text-align:center;line-height:1.05}
+.date b{display:block;font:700 28px "Inter Tight",sans-serif}
+.date span{font-size:13px;color:var(--mute)}
+.ev h3{font-size:18px;line-height:1.3}
+.ev h3 a{text-decoration:none}.ev h3 a:hover{text-decoration:underline}
+.meta{font-size:14px;color:var(--mute);margin-top:3px}
+.who{font-size:14px;margin-top:4px}
+.src{font-size:13px;color:var(--mute);margin-top:3px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:6px;color:var(--redink)}
+.ics{font:500 13px Inter,sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.empty{color:var(--mute);padding:24px 0}
+aside h2{font-size:24px;margin-bottom:6px}
+aside .lead{font-size:15px;color:var(--mute);margin:0 0 14px}
+.box{background:var(--panel);border-radius:12px;padding:18px}
+.visit{padding:12px 0;border-bottom:1px solid var(--line)}
+.visit b{font-weight:600}
+.go{display:flex;justify-content:center;align-items:center;font:600 16px Inter,sans-serif;background:var(--red);color:#fff;border-radius:8px;min-height:48px;text-decoration:none;margin-top:16px}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.ai{margin-top:24px;font-size:14px;color:var(--mute)}
+.ai code{font-size:13px;word-break:break-all}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){header .wrap,main .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:520px){.ev{grid-template-columns:52px minmax(0,1fr)}.ev .ics{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <div class="logo"><div class="cross" aria-hidden="true"></div><h1>Swisdom</h1></div>
+    <p class="sub">The Swiss academic philosophy calendar</p>
+    <p class="note">Conferences, workshops, colloquia and summer schools in Switzerland and nearby. Updated every morning (last update {{UPDATED}}). Test phase.</p>
+    <div class="subscribe">
+      <a href="webcal://swisdom-ch.github.io/swisdom.ics">Subscribe in my calendar</a>
+      <button class="ghost" id="copy" type="button">Copy feed address</button>
+      <a class="ghost" href="events.json">JSON</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>{{N_EV}}</b><span>upcoming events</span></div>
+    <div class="stat"><b>{{N_VIS}}</b><span>visiting researchers</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section aria-label="Events">
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search title, speaker, place" aria-label="Search events">
+    </div>
+    <div class="bar" id="regions" role="group" aria-label="Filter by region">{{CHIPS}}</div>
+    <div id="list">
+{{EVENTS}}
+    </div>
+    <p class="empty" id="none" hidden>No event matches these filters.</p>
+  </section>
+
+  <aside>
+    <h2>Who's in town</h2>
+    <p class="lead">Researchers visiting Switzerland. Organisers: invite them while they are here.</p>
+    <div class="box">
+      {{VISITS}}
+      <a class="go" href="https://github.com/swisdom-ch/swisdom-ch.github.io/issues/new?template=stay.yml">Announce a stay</a>
+      <p class="small">Needs a free GitHub account. Your stay appears here within a day.</p>
+    </div>
+    <div class="ai">
+      <b>For AI assistants and scripts.</b> Ask your assistant to read
+      <code>{{SITE}}/llms.txt</code> or <code>{{SITE}}/events.json</code>.
+    </div>
+  </aside>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  Academic events only: no cafés philo or public lectures. Sources: the organising departments' own pages first; philosophie.ch and PhilEvents only when no original page exists yet, and marked as such. A missing event or an error? <a href="https://github.com/swisdom-ch/swisdom-ch.github.io/issues/new?template=event.yml">Tell us</a>.
+</div></footer>
+
+<script>
+const EV={{DATA}};
+const list=document.getElementById("list"),none=document.getElementById("none");
+let region="All",query="";
+function filter(){
+  let n=0;
+  for(const a of list.querySelectorAll(".ev")){
+    const ok=(region==="All"||a.dataset.r===region)&&(!query||a.dataset.q.includes(query));
+    a.hidden=!ok;if(ok)n++;
+  }
+  for(const m of list.querySelectorAll(".month")){
+    let x=m.nextElementSibling,any=false;
+    while(x&&!x.classList.contains("month")){if(!x.hidden)any=true;x=x.nextElementSibling}
+    m.hidden=!any;
+  }
+  none.hidden=n>0;
+}
+document.getElementById("regions").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;region=b.dataset.r;
+  for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);filter()});
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.toLowerCase();filter()});
+document.getElementById("copy").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText("{{SITE}}/swisdom.ics");e.target.textContent="Copied"}catch(_){e.target.textContent="{{SITE}}/swisdom.ics"}});
+const esc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const nd=s=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10).replace(/-/g,"")};
+list.addEventListener("click",e=>{
+  const b=e.target.closest(".ics");if(!b)return;const ev=EV[b.closest(".ev").dataset.id];if(!ev)return;
+  const desc=[ev.speakers,ev.time&&("Time: "+ev.time),ev.org,ev.url].filter(Boolean).join("\n");
+  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Swisdom//EN","BEGIN:VEVENT","UID:"+ev.id+"@swisdom-ch.github.io",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),"DTSTART;VALUE=DATE:"+ev.start.replace(/-/g,""),
+    "DTEND;VALUE=DATE:"+nd(ev.end||ev.start),"SUMMARY:"+esc(ev.title),"LOCATION:"+esc(ev.city),"DESCRIPTION:"+esc(desc),
+    ev.url?"URL:"+ev.url:"","END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="swisdom-"+ev.id+".ics";a.click();
+});
+</script>
+</body>
+</html>

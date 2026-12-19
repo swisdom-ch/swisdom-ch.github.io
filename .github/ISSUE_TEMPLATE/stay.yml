@@ -1,0 +1,40 @@
+name: Announce a stay
+description: Tell Swisdom you are visiting Switzerland, so organisers can invite you.
+title: "Stay: "
+labels: ["stay"]
+body:
+  - type: input
+    id: name
+    attributes: {label: Name}
+    validations: {required: true}
+  - type: input
+    id: affiliation
+    attributes: {label: Affiliation}
+    validations: {required: true}
+  - type: input
+    id: city
+    attributes: {label: Where in Switzerland, placeholder: "e.g. Zurich, Geneva"}
+    validations: {required: true}
+  - type: input
+    id: from
+    attributes: {label: From (YYYY-MM-DD)}
+    validations: {required: true}
+  - type: input
+    id: to
+    attributes: {label: To (YYYY-MM-DD)}
+    validations: {required: true}
+  - type: textarea
+    id: topics
+    attributes: {label: Research topics}
+    validations: {required: true}
+  - type: input
+    id: contact
+    attributes: {label: Contact (email or web page)}
+    validations: {required: true}
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I agree that this stay is shown publicly on Swisdom.
+          required: true
